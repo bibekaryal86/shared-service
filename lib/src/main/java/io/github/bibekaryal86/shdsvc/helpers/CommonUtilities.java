@@ -65,20 +65,18 @@ public class CommonUtilities {
     final Map<String, String> tempMap = new HashMap<>();
 
     final Properties systemProperties = System.getProperties();
-    systemProperties.forEach(
-        (key, value) -> {
-          if (keys.contains(key.toString())) {
-            tempMap.put((String) key, (String) value);
-          }
-        });
+    systemProperties.forEach((key, value) -> {
+      if (keys.contains(key.toString())) {
+        tempMap.put((String) key, (String) value);
+      }
+    });
 
     final Map<String, String> envVariables = System.getenv();
-    envVariables.forEach(
-        (key, value) -> {
-          if (keys.contains(key)) {
-            tempMap.put(key, value);
-          }
-        });
+    envVariables.forEach((key, value) -> {
+      if (keys.contains(key)) {
+        tempMap.put(key, value);
+      }
+    });
 
     propertiesMap = Collections.unmodifiableMap(tempMap);
   }
