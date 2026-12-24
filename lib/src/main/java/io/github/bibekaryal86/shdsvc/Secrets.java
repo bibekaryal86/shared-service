@@ -108,9 +108,8 @@ public class Secrets {
       final boolean isPermitted =
           authToken.getIsSuperUser()
               || authToken.getPermissions().stream()
-                  .anyMatch(
-                      authTokenPermission ->
-                          permissionsList.contains(authTokenPermission.getPermissionName()));
+                  .anyMatch(authTokenPermission ->
+                      permissionsList.contains(authTokenPermission.getPermissionName()));
 
       if (!isPermitted) {
         throw new CheckPermissionException("Profile does not have required permissions...");

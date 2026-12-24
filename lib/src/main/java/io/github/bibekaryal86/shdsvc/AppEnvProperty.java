@@ -45,15 +45,14 @@ public class AppEnvProperty {
 
     Runtime.getRuntime()
         .addShutdownHook(
-            new Thread(
-                () -> {
-                  log.debug("Stopping Routes Timer...");
-                  if (timer != null) {
-                    timer.cancel();
-                    timer.purge();
-                    timer = null;
-                  }
-                }));
+            new Thread(() -> {
+              log.debug("Stopping Routes Timer...");
+              if (timer != null) {
+                timer.cancel();
+                timer.purge();
+                timer = null;
+              }
+            }));
   }
 
   public static List<EnvDetailsResponse.EnvDetails> getEnvDetailsList(
